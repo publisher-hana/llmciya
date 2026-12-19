@@ -1,0 +1,93 @@
+.header {
+  height: var(--header-height);
+  background-color: var(--color-bg);
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.header__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding-x);
+}
+
+/* 로고 */
+.header__logo img {
+  height: auto;
+  max-width: 100%;
+}
+
+/* GNB */
+.header__nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 32px;
+}
+
+.header__nav a {
+  text-decoration: none;
+  color: var(--color-text-primary);
+  font-weight: 500;
+  font-size: 1rem;
+  position: relative;
+}
+
+.header__nav a.active,
+.header__nav a[aria-current="page"] {
+  color: var(--color-primary);
+}
+
+/* 유틸리티 */
+.header__utility {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* 버튼 기본 스타일 */
+.header__utility button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  color: var(--color-text-primary);
+}
+
+/* 장바구니 배지 */
+/* DataList.css의 전역 .badge(padding 등)가 섞여 들어와도 동그라미가 유지되도록 값을 고정 */
+.header__cart .badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* 아이콘 색상 상속 */
+.header__utility svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}

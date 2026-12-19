@@ -1,0 +1,39 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Python 가상환경
+venv/
+.venv/
+env/
+
+# 환경변수 파일 (API 키 등)
+.env
+.env.*
+
+# Python 파일 및 캐시
+*.py
+__pycache__/
+
+*.md

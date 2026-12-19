@@ -1,0 +1,58 @@
+.section-title-container {
+  margin-bottom: 2.5rem;
+  text-align: left;
+}
+
+/* 1단: 서브 타이틀 영역 */
+.section-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0.5rem;
+}
+
+.title-bar {
+  width: 4px;
+  height: 18px;
+  background-color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* 이미지는 장식용이므로 alt는 비워두고 aria-hidden 처리 */
+.section-subtitle img {
+  display: block;
+}
+
+/* 서브 타이틀 텍스트 */
+.subtitle-text {
+  color: #888888;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+}
+
+/* 2단: 메인 타이틀 */
+.section-main-title {
+  font-family: "Playfair Displa", serif;
+  font-size: 2.25rem;
+  line-height: 1.25;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.title-light {
+  font-weight: 400;
+}
+
+.title-bold {
+  font-weight: 700;
+}
+
+/* 3단: 설명 문구 */
+.section-description {
+  color: #888888;
+  font-size: 1rem;
+  line-height: 1.6;
+  white-space: pre-line;
+  margin-top: 1.5rem;
+}

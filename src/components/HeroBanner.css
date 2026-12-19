@@ -1,0 +1,150 @@
+:root {
+  /* Design tokens are defined globally; only reference them here */
+}
+
+/* Visually hidden but accessible */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Hero Banner */
+.hero-banner {
+  width: 100%;
+  min-height: 580px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Dark overlay for readability */
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 0;
+}
+
+/* Container */
+.hero-container {
+  position: relative;
+  z-index: 1;
+  width: var(--container-max-width);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: var(--container-padding-x);
+  padding-top: 80px;
+  padding-bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Title */
+.hero-title {
+  color: #fff;
+  font-family: serif;
+  font-weight: 900;
+  line-height: 1.1;
+  margin: 0 0 24px 0;
+}
+.title-line {
+  display: block;
+  font-size: 4rem; /* adjust as needed */
+}
+
+/* Search Form */
+.search-form {
+  display: flex;
+  background-color: #fff;
+  height: 64px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Individual items */
+.search-item {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* Divider between items */
+.search-item:not(:last-child) {
+  border-right: 1px solid #e0e0e0;
+}
+
+/* Select styling */
+.search-item select {
+  width: 100%;
+  height: 100%;
+  padding: 0 12px;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 24px; /* space for arrow */
+  cursor: pointer;
+}
+
+/* Input date styling */
+.date-item input[type="date"] {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  padding-left: 12px;
+  /* padding-right: 24px; */
+}
+
+/* Hide native arrow for select */
+.search-item select::-ms-expand {
+  display: none;
+}
+
+/* Icons */
+.icon {
+  position: absolute;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  color: #555;
+}
+
+/* Search button */
+.search-button {
+  position: relative;
+  flex: 0 0 120px;
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.search-button .icon {
+  right: auto;
+  left: 12px;
+  color: #fff;
+}
+

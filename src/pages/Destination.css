@@ -1,0 +1,122 @@
+.destination__title .section-title-container {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.destination__title .section-subtitle {
+  justify-content: center;
+}
+
+.destination__title .section-description {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Destination list grid */
+.destination__list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 156px);
+  justify-content: center;
+  gap: 32px;
+}
+
+/* Responsive grid */
+@media (max-width: 1024px) {
+  .destination__list {
+    grid-template-columns: repeat(4, 140px);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .destination__list {
+    grid-template-columns: repeat(3, 110px);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .destination__list {
+    grid-template-columns: repeat(2, 130px);
+    gap: 20px;
+  }
+}
+
+/* Individual item */
+.destination__item {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  display: block;
+}
+
+/* Image */
+.destination__item > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+/* Hover/focus image zoom */
+.destination__item:hover > img,
+.destination__item:focus-visible > img {
+  transform: scale(1.08);
+}
+
+/* Overlay */
+.destination__overlay {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+/* Show overlay on hover/focus */
+.destination__item:hover .destination__overlay,
+.destination__item:focus-visible .destination__overlay {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Flag image */
+.destination__overlay img {
+  width: 64px;
+  height: auto;
+}
+
+/* Country name */
+.destination__overlay span {
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #111;
+  letter-spacing: 0.04em;
+}
+
+/* Keyboard focus outline */
+.destination__item:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .destination__item > img,
+  .destination__overlay {
+    transition: none;
+  }
+}

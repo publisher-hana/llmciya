@@ -1,0 +1,94 @@
+.sub-banner {
+  position: relative;
+  width: 100%;
+  min-height: 490px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+/* Dark overlay for text readability */
+.sub-banner__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 41, 66, 0.55);
+  z-index: 1;
+}
+
+/* Bottom decorative wave */
+.sub-banner__bottom-image {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Content container */
+.sub-banner__container {
+  position: relative;
+  z-index: 3;
+  width: 80%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 320px;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+/* Icon left of breadcrumb */
+.breadcrumb__icon {
+  width: 24px;
+  height: auto;
+  margin-right: 8px;
+}
+
+/* Decorative vertical mint bar */
+.breadcrumb__vertical-bar {
+  display: inline-block;
+  width: 3px;
+  height: 16px;
+  background-color: var(--color-primary);
+  margin: 0 8px;
+}
+
+/* Links and separators */
+.breadcrumb__link {
+  color: #fff;
+  text-decoration: none;
+}
+
+.breadcrumb__link:hover,
+.breadcrumb__link:focus {
+  text-decoration: underline;
+}
+
+.breadcrumb__divider {
+  margin: 0 8px;
+  color: #fff;
+}
+
+/* Current page name in breadcrumb */
+.breadcrumb__current {
+  color: var(--color-primary);
+}
+
+/* Main title */
+.sub-banner__title {
+  margin-top: 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fff;
+}
