@@ -4,6 +4,7 @@ import { TRIP_LIST } from "../data/tripData";
 import SubBanner from "../common/SubBanner";
 import "./DataList.css";
 
+
 /* ---- 이미지 import ---- */
 import day1Img from "../assets/images/trip/details/14.jpg";
 import day2Img from "../assets/images/trip/details/15.jpg";
@@ -96,6 +97,9 @@ export default function DataList() {
     return <p className="not-found">존재하지 않는 여행 상품입니다.</p>;
   }
 
+  /* "4.3/5" 형태의 문자열에서 점수(4.3)만 숫자로 추출 */
+  const ratingScore = parseFloat(trip.rating) || 0;
+
   return (
     <>
       <SubBanner pageTitle="Tour Details" />
@@ -183,27 +187,39 @@ export default function DataList() {
               {/* Summary bar */}
               <div className="rating-summary">
                 <div className="summary-left">
-                  <span className="rating-badge">{trip.rating}/5</span>
+                  <span className="rating-badge">{trip.rating}</span>
                   <span className="rating-count">12 ratings</span>
                 </div>
                 <div
                   className="summary-right"
                   role="img"
-                  aria-label={`5점 만점에 ${trip.rating}점`}
+                  aria-label={`5점 만점에 ${ratingScore}점`}
                 >
-                  {[...Array(5)].map((_, i) => (
-                    <svg
-                      key={i}
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      width="22"
-                      height="22"
-                      fill="#FFC107"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 .587l3.668 7.568L24 9.423l-6 5.847L19.335 24 12 20.013 4.665 24 6 15.27 0 9.423l8.332-1.268z" />
-                    </svg>
-                  ))}
+                  {[...Array(5)].map((_, i) => {
+                    /* i번째 별이 채워질 비율 (0~100%) */
+                    const fillPercent = Math.min(Math.max(ratingScore - i, 0), 1) * 100;
+                    return (
+                      <svg
+                        key={i}
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        aria-hidden="true"
+                      >
+                        <defs>
+                          <linearGradient id={`summary-star-${i}`}>
+                            <stop offset={`${fillPercent}%`} stopColor="#FFC107" />
+                            <stop offset={`${fillPercent}%`} stopColor="#d1d5db" />
+                          </linearGradient>
+                        </defs>
+                        <path
+                          fill={`url(#summary-star-${i})`}
+                          d="M12 .587l3.668 7.568L24 9.423l-6 5.847L19.335 24 12 20.013 4.665 24 6 15.27 0 9.423l8.332-1.268z"
+                        />
+                      </svg>
+                    );
+                  })}
                 </div>
               </div>
 
